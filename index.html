@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home | Shuo Lei</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+
+  <body>
+    <header class="header">
+      <div class="nav-wrap">
+        <a class="brand" href="index.html">
+          <span>Shuo Lei</span>
+        </a>
+
+        <button
+          id="menu"
+          class="icon-btn menu"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+
+        <nav id="nav">
+          <a href="index.html" class="active" aria-current="page">Home</a>
+          <a href="about.html">About Me</a>
+          <a href="skills.html">My Skills</a>
+          <a href="projects.html">My Projects</a>
+          <a href="game.html">Memory Match Game</a>
+          <a href="contact.html">Contact Me</a>
+        </nav>
+
+        <button
+          id="theme"
+          class="icon-btn"
+          aria-label="Toggle color theme"
+          title="Toggle color theme"
+        >
+          ☀
+        </button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <div class="hero-copy">
+          <p id="greeting">Welcome to my portfolio.</p>
+
+          <h1>Hi, I'm Shuo Lei.</h1>
+
+          <p class="role">Game Design Student</p>
+
+          <p>
+            Hi, I'm Shuo Lei, a Game Design student. I have loved playing video
+            games since I was a child, which is why I chose to study Game
+            Design. I am passionate about the game industry and always willing
+            to learn new skills. I have experience with Unity, Unreal Engine,
+            and web development. I hope to create fun and interesting games in
+            the future. This website showcases my skills, school projects, and a
+            JavaScript game.
+          </p>
+
+          <div class="actions">
+            <a class="button primary" href="projects.html">My projects</a>
+            <a class="button secondary" href="contact.html">Contact me</a>
+          </div>
+
+          <div class="tags">
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>JavaScript</span>
+            <span>Unity</span>
+            <span>Unreal Engine</span>
+          </div>
+        </div>
+
+        <div class="avatar">
+          <img src="images/profile.jpg" alt="Shuo Lei" />
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading">
+          <div>
+            <h2>Featured projects</h2>
+          </div>
+
+          <a class="text-link" href="projects.html">View all projects</a>
+        </div>
+
+        <div class="project-grid" id="featured-projects">
+          <article class="project-card">
+            <div class="project-cover">
+              <img src="images/survive.png" alt="Survive gameplay" />
+            </div>
+
+            <div class="project-info">
+              <h3>Survive</h3>
+
+              <p>
+                A 2D survival game where players fight zombies, upgrade their
+                weapons, and defeat a powerful boss.
+              </p>
+
+              <div class="tags">
+                <span>Unreal Engine</span>
+                <span>Blueprints</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-cover">
+              <img
+                src="images/precise-aiming.png"
+                alt="Precise Aiming gameplay"
+              />
+            </div>
+
+            <div class="project-info">
+              <h3>Precise Aiming</h3>
+
+              <p>
+                A shooting game where the player uses a sniper rifle to
+                eliminate designated targets and complete the mission.
+              </p>
+
+              <div class="tags">
+                <span>Unity</span>
+                <span>C#</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-cover">
+              <img src="images/cold-turkey.png" alt="Cold Turkey gameplay" />
+            </div>
+
+            <div class="project-info">
+              <h3>Cold Turkey</h3>
+
+              <p>
+                A game where the player helps a child quit eating candy by
+                giving away all the candies before time runs out.
+              </p>
+
+              <div class="tags">
+                <span>Unity</span>
+                <span>C#</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="foot-wrap">
+        <span>© 2026 Shuo Lei</span>
+        <span>HTML, CSS &amp; JavaScript</span>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>

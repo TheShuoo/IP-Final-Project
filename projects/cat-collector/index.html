@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cat Collector</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #18251f;
+        color: #eee;
+        margin: 0;
+      }
+
+      main {
+        max-width: 640px;
+        margin: 24px auto;
+        padding: 0 16px;
+      }
+
+      h1 {
+        color: #ffd460;
+      }
+
+      .buttons {
+        display: flex;
+        justify-content: center;
+        gap: 16px;
+      }
+
+      button {
+        padding: 14px 26px;
+        border: none;
+        border-radius: 8px;
+        background: #388e60;
+        color: #fff;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: #46a873;
+      }
+
+      button:disabled {
+        background: #666;
+        cursor: not-allowed;
+      }
+
+      .stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+        margin: 16px 0;
+        font-size: 18px;
+      }
+
+      #board {
+        display: grid;
+        grid-template-columns: repeat(15, minmax(0, 1fr));
+        grid-template-rows: repeat(15, minmax(0, 1fr));
+        gap: 1px;
+        width: 100%;
+        max-width: 600px;
+        aspect-ratio: 1;
+        background: #203d30;
+        border: 3px solid #ffd460;
+        box-sizing: border-box;
+      }
+
+      .cell {
+        background: #294b3b;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: clamp(12px, 4vw, 22px);
+      }
+
+      #message {
+        min-height: 28px;
+        margin: 12px 0;
+        font-size: 22px;
+        font-weight: bold;
+        color: #ffd460;
+      }
+    </style>
+  </head>
+
+  <body>
+    <main>
+      <h1>Cat Collector</h1>
+
+      <p>
+        Collect as many fish 🐟 as you can in 30 seconds. Move with the arrow
+        keys or WASD. Space bar = pause.
+      </p>
+
+      <div class="buttons">
+        <button id="startBtn">Start</button>
+        <button id="pauseBtn" disabled>Pause</button>
+      </div>
+
+      <div class="stats">
+        <span>Score: <b id="score">0</b></span>
+        <span>Fish: <b id="coins">0</b></span>
+        <span>Time: <b id="time">30</b>s</span>
+      </div>
+
+      <div id="board"></div>
+
+      <div id="message"></div>
+    </main>
+
+    <script>
+      const board = document.getElementById("board");
+      const startBtn = document.getElementById("startBtn");
+      const pauseBtn = document.getElementById("pauseBtn");
+      const scoreText = document.getElementById("score");
+      const coinsText = document.getElementById("coins");
+      const timeText = document.getElementById("time");
+      const message = document.getElementById("message");
+
+      const size = 15;
+
+      let playerX = 7;
+      let playerY = 7;
+
+      let coinX;
+      let coinY;
+
+      let score = 0;
+      let coins = 0;
+      let time = 30;
+
+      let gameRunning = false;
+      let paused = false;
+      let timer;
+
+      function spawnCoin() {
+        do {
+          coinX = Math.floor(Math.random() * size);
+          coinY = Math.floor(Math.random() * size);
+        } while (coinX === playerX && coinY === playerY);
+      }
+
+      function drawBoard() {
+        board.innerHTML = "";
+
+        for (let y = 0; y < size; y++) {
+          for (let x = 0; x < size; x++) {
+            const cell = document.createElement("div");
+
+            cell.classList.add("cell");
+
+            if (x === playerX && y === playerY) {
+              cell.textContent = "🐱";
+            }
+
+            if (x === coinX && y === coinY) {
+              cell.textContent = "🐟";
+            }
+
+            board.appendChild(cell);
+          }
+        }
+      }
+
+      function updateStats() {
+        scoreText.textContent = score;
+        timeText.textContent = time;
+        coinsText.textContent = coins;
+      }
+
+      function startGame() {
+        clearInterval(timer);
+
+        playerX = 7;
+        playerY = 7;
+
+        score = 0;
+        coins = 0;
+        time = 30;
+
+        gameRunning = true;
+        paused = false;
+
+        pauseBtn.disabled = false;
+        pauseBtn.textContent = "Pause";
+        startBtn.textContent = "Restart";
+        message.textContent = "";
+
+        spawnCoin();
+        drawBoard();
+        updateStats();
+
+        timer = setInterval(function () {
+          if (!paused && gameRunning) {
+            time--;
+            updateStats();
+
+            if (time <= 0) {
+              endGame();
+            }
+          }
+        }, 1000);
+      }
+
+      function togglePause() {
+        if (!gameRunning) {
+          return;
+        }
+
+        paused = !paused;
+
+        if (paused) {
+          pauseBtn.textContent = "Resume";
+          message.textContent = "Paused";
+        } else {
+          pauseBtn.textContent = "Pause";
+          message.textContent = "";
+        }
+      }
+
+      function endGame() {
+        clearInterval(timer);
+
+        gameRunning = false;
+        pauseBtn.disabled = true;
+
+        message.textContent =
+          "Time's up! Fish: " + coins + " | Final score: " + score;
+      }
+
+      document.addEventListener("keydown", function (event) {
+        let key = event.key.toLowerCase();
+
+        if (
+          ["arrowup", "arrowdown", "arrowleft", "arrowright", " "].includes(key)
+        ) {
+          event.preventDefault();
+        }
+
+        if (key === " ") {
+          if (!event.repeat) {
+            togglePause();
+          }
+          return;
+        }
+
+        if (!gameRunning || paused) {
+          return;
+        }
+
+        if ((key === "arrowup" || key === "w") && playerY > 0) {
+          playerY--;
+        }
+
+        if ((key === "arrowdown" || key === "s") && playerY < size - 1) {
+          playerY++;
+        }
+
+        if ((key === "arrowleft" || key === "a") && playerX > 0) {
+          playerX--;
+        }
+
+        if ((key === "arrowright" || key === "d") && playerX < size - 1) {
+          playerX++;
+        }
+
+        if (playerX === coinX && playerY === coinY) {
+          score += 20;
+          coins++;
+
+          spawnCoin();
+          updateStats();
+        }
+
+        drawBoard();
+      });
+
+      startBtn.addEventListener("click", startGame);
+      pauseBtn.addEventListener("click", togglePause);
+
+      spawnCoin();
+      drawBoard();
+    </script>
+  </body>
+</html>

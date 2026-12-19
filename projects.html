@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Projects | Shuo Lei</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+
+  <body>
+    <header class="header">
+      <div class="nav-wrap">
+        <a class="brand" href="index.html">
+          <span>Shuo Lei</span>
+        </a>
+
+        <button
+          id="menu"
+          class="icon-btn menu"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+
+        <nav id="nav">
+          <a href="index.html">Home</a>
+          <a href="about.html">About Me</a>
+          <a href="skills.html">My Skills</a>
+          <a href="projects.html" class="active" aria-current="page">
+            My Projects
+          </a>
+          <a href="game.html">Memory Match Game</a>
+          <a href="contact.html">Contact Me</a>
+        </nav>
+
+        <button
+          id="theme"
+          class="icon-btn"
+          aria-label="Toggle color theme"
+          title="Toggle color theme"
+        >
+          ☀
+        </button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="page-intro">
+        <h1>My projects</h1>
+        <p>
+          Here are some of the game projects I have worked on during my studies
+          in Game Design.
+        </p>
+      </section>
+
+      <section class="project-grid" id="projects">
+        <article class="project-card">
+          <div class="project-cover">
+            <button class="zoom-button" aria-label="Enlarge Survive screenshot">
+              <img src="images/survive.png" alt="Survive gameplay" />
+            </button>
+          </div>
+
+          <div class="project-info">
+            <h3>Survive</h3>
+
+            <p>
+              A 2D survival game where players fight waves of zombies, upgrade
+              their weapons, and defeat a powerful boss.
+            </p>
+
+            <div class="project-details" id="survive-details" hidden>
+              <h4>My contribution</h4>
+
+              <p>
+                I was responsible for zombie AI, enemy spawning, health bars,
+                health pickups, boss mechanics, and difficulty balancing.
+              </p>
+            </div>
+
+            <div class="tags">
+              <span>Unreal Engine</span>
+              <span>Blueprints</span>
+              <span>Team Project</span>
+            </div>
+
+            <button
+              class="button secondary read-more"
+              aria-expanded="false"
+              aria-controls="survive-details"
+            >
+              Read more
+            </button>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-cover">
+            <button
+              class="zoom-button"
+              aria-label="Enlarge Precise Aiming screenshot"
+            >
+              <img
+                src="images/precise-aiming.png"
+                alt="Precise Aiming gameplay"
+              />
+            </button>
+          </div>
+
+          <div class="project-info">
+            <h3>Precise Aiming</h3>
+
+            <p>
+              A shooting game where the player starts at a fixed spawn point and
+              uses a sniper rifle to eliminate designated targets and complete
+              the mission.
+            </p>
+
+            <div class="project-details" id="aiming-details" hidden>
+              <h4>My contribution</h4>
+
+              <p>
+                I was responsible for developing the sniper scope, setting up
+                the player spawn point, and implementing the win and lose
+                conditions.
+              </p>
+            </div>
+
+            <div class="tags">
+              <span>Unity</span>
+              <span>C#</span>
+              <span>Team Project</span>
+            </div>
+
+            <button
+              class="button secondary read-more"
+              aria-expanded="false"
+              aria-controls="aiming-details"
+            >
+              Read more
+            </button>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-cover">
+            <button
+              class="zoom-button"
+              aria-label="Enlarge Cold Turkey screenshot"
+            >
+              <img src="images/cold-turkey.png" alt="Cold Turkey gameplay" />
+            </button>
+          </div>
+
+          <div class="project-info">
+            <h3>Cold Turkey</h3>
+
+            <p>
+              A game developed by our team, The Sins. The player controls a
+              child who is trying to quit eating candy by giving away all the
+              candies before time runs out.
+            </p>
+
+            <div class="project-details" id="turkey-details" hidden>
+              <h4>My contribution</h4>
+
+              <p>
+                I was responsible for developing the player boost system and the
+                game UI, including the countdown timer, remaining candy counter,
+                and boost cooldown display.
+              </p>
+            </div>
+
+            <div class="tags">
+              <span>Unity</span>
+              <span>C#</span>
+              <span>UI Design</span>
+              <span>Team Project</span>
+            </div>
+
+            <button
+              class="button secondary read-more"
+              aria-expanded="false"
+              aria-controls="turkey-details"
+            >
+              Read more
+            </button>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-cover">
+            <button
+              class="zoom-button"
+              aria-label="Enlarge Fruit Catch screenshot"
+            >
+              <img src="images/fruit-catch.png" alt="Fruit Catch gameplay" />
+            </button>
+          </div>
+
+          <div class="project-info">
+            <h3>Fruit Catch</h3>
+
+            <p>
+              A 2D arcade game where the player moves a basket to catch falling
+              fruits, avoid bombs, and collect coins to gain extra time.
+            </p>
+
+            <div class="project-details" id="fruit-details" hidden>
+              <h4>My contribution</h4>
+
+              <p>
+                I worked on player movement, collision detection, the scoring
+                system, fruit collection, and the extra time mechanic.
+              </p>
+            </div>
+
+            <div class="tags">
+              <span>Unreal Engine</span>
+              <span>Blueprints</span>
+              <span>2D Game</span>
+            </div>
+
+            <button
+              class="button secondary read-more"
+              aria-expanded="false"
+              aria-controls="fruit-details"
+            >
+              Read more
+            </button>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-cover">
+            <button
+              class="zoom-button"
+              aria-label="Enlarge Cat Collector screenshot"
+            >
+              <img
+                src="images/cat-collector.png"
+                alt="Cat Collector gameplay"
+              />
+            </button>
+          </div>
+
+          <div class="project-info">
+            <h3>Cat Collector</h3>
+
+            <p>
+              A 2D browser game where the player controls a cat to collect as
+              many fish as possible within 30 seconds.
+            </p>
+
+            <div class="project-details" id="cat-details" hidden>
+              <h4>My contribution</h4>
+
+              <p>
+                I developed the game using HTML, CSS, and JavaScript, including
+                player movement, random fish spawning, scoring, countdown timer,
+                and pause and restart functions.
+              </p>
+            </div>
+
+            <div class="tags">
+              <span>HTML5</span>
+              <span>CSS3</span>
+              <span>JavaScript</span>
+              <span>Solo Project</span>
+            </div>
+
+            <button
+              class="button secondary read-more"
+              aria-expanded="false"
+              aria-controls="cat-details"
+            >
+              Read more
+            </button>
+
+            <a
+              class="button play-game"
+              href="projects/cat-collector/index.html"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Play Game
+            </a>
+          </div>
+        </article>
+      </section>
+
+      <dialog id="image-viewer" aria-label="Project screenshot">
+        <button id="close-viewer" aria-label="Close image">×</button>
+        <img id="large-image" alt="Enlarged project screenshot" />
+      </dialog>
+    </main>
+
+    <footer>
+      <div class="foot-wrap">
+        <span>© 2026 Shuo Lei</span>
+        <span>HTML, CSS &amp; JavaScript</span>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/projects.js"></script>
+  </body>
+</html>

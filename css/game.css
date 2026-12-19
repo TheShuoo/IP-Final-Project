@@ -1,0 +1,91 @@
+.game-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.game-panel {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 22px;
+  background: var(--surface);
+}
+.scoreboard {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  text-align: center;
+  margin-bottom: 18px;
+}
+.scoreboard div {
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 10px;
+  color: var(--muted);
+}
+.scoreboard strong {
+  display: block;
+  color: var(--accent);
+  font-size: 1.5rem;
+}
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  max-width: 330px;
+  margin: auto;
+}
+.card {
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0;
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  font-weight: bold;
+  background: var(--background);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+}
+.card:not(:disabled):hover {
+  border-color: var(--accent);
+}
+.card.flipped {
+  opacity: 1;
+  color: var(--text);
+  border-color: var(--accent);
+  background: var(--surface);
+}
+.card.matched {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--surface);
+  opacity: 1;
+}
+.card:disabled {
+  cursor: default;
+}
+#game-message {
+  min-height: 26px;
+  margin: 16px 0 12px;
+  text-align: center;
+}
+.game-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+@media (max-width: 760px) {
+  .game-layout {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 480px) {
+  .game-panel {
+    padding: 12px;
+  }
+  .board {
+    gap: 6px;
+  }
+}

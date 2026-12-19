@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Me | Shuo Lei</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+
+  <body>
+    <header class="header">
+      <div class="nav-wrap">
+        <a class="brand" href="index.html">
+          <span>Shuo Lei</span>
+        </a>
+
+        <button
+          id="menu"
+          class="icon-btn menu"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+
+        <nav id="nav">
+          <a href="index.html">Home</a>
+          <a href="about.html">About Me</a>
+          <a href="skills.html">My Skills</a>
+          <a href="projects.html">My Projects</a>
+          <a href="game.html">Memory Match Game</a>
+          <a href="contact.html" class="active" aria-current="page">
+            Contact Me
+          </a>
+        </nav>
+
+        <button
+          id="theme"
+          class="icon-btn"
+          aria-label="Toggle color theme"
+          title="Toggle color theme"
+        >
+          ☀
+        </button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="page-intro">
+        <h1>Contact me</h1>
+        <p>Have a question or want to discuss a project? Get in touch.</p>
+      </section>
+
+      <section class="contact-layout">
+        <aside class="panel">
+          <h2>Contact details</h2>
+
+          <div class="contact-item">
+            <small>NAME</small>
+            <b>Shuo Lei</b>
+          </div>
+
+          <div class="contact-item">
+            <small>EMAIL</small>
+            <a class="text-link" href="mailto:shuozaiz@gmail.com">
+              shuozaiz@gmail.com
+            </a>
+          </div>
+
+          <div class="contact-item">
+            <small>LOCATION</small>
+            <p>Montreal, Canada</p>
+          </div>
+
+          <div class="contact-item">
+            <small>GITHUB</small>
+            <a
+              class="text-link"
+              href="https://github.com/TheShuoo"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              github.com/TheShuoo
+            </a>
+          </div>
+        </aside>
+
+        <form id="contact-form" class="panel contact-form" novalidate>
+          <h2>Send a message</h2>
+
+          <label for="full-name">Full name</label>
+          <input id="full-name" name="name" placeholder="Your name" />
+          <span class="error" id="name-error"></span>
+
+          <label for="email">Email address</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            placeholder="you@example.com"
+          />
+          <span class="error" id="email-error"></span>
+
+          <label for="subject">Subject</label>
+          <input
+            id="subject"
+            name="subject"
+            placeholder="What is your message about?"
+          />
+          <span class="error" id="subject-error"></span>
+
+          <label for="message">Message</label>
+          <textarea
+            id="message"
+            name="message"
+            rows="5"
+            placeholder="Write your message here"
+          ></textarea>
+          <span class="error" id="message-error"></span>
+
+          <button class="button primary" type="submit">Submit message</button>
+
+          <p id="form-status" role="status" hidden></p>
+
+          <p class="muted small">
+            This demo validates input locally. It does not send emails.
+          </p>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <div class="foot-wrap">
+        <span>© 2026 Shuo Lei</span>
+        <span>HTML, CSS &amp; JavaScript</span>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/validation.js"></script>
+  </body>
+</html>
